@@ -31,7 +31,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ---------- загрузка модели ----------
-MODEL_URL = "https://github.com/ВАШЕ_ИМЯ/РЕПОЗИТОРИЙ/releases/download/v1.0/et_model.joblib"
+MODEL_URL = "https://github.com/chekalexey/model-/releases/tag/v1.0.0/et_model.joblib"
 MODEL_PATH = "et_model.joblib"
 
 @st.cache_resource
