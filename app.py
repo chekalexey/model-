@@ -1,7 +1,12 @@
+# app.py
 # -*- coding: utf-8 -*-
+"""UI для предсказания удельной цены. Гео-метрики вводятся вручную."""
+
+import os
 import numpy as np
 import pandas as pd
 import joblib
+import requests
 import streamlit as st
 
 st.set_page_config(page_title='Оценка удельной цены', page_icon='📍',
@@ -25,9 +30,20 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
+# ---------- загрузка модели ----------
+MODEL_URL = "https://github.com/ВАШЕ_ИМЯ/РЕПОЗИТОРИЙ/releases/download/v1.0/et_model.joblib"
+MODEL_PATH = "et_model.joblib"
+
 @st.cache_resource
 def load_bundle():
-    return joblib.load('et_model.joblib')
+    if not os.path.exists(MODEL_PATH):
+        with st.spinner("Загрузка модели (около 1.4 GB, может занять несколько минут)..."):
+            r = requests.get(MODEL_URL, stream=True)
+            r.raise_for_status()
+            with open(MODEL_PATH, "wb") as f:
+                for chunk in r.iter_content(chunk_size=8192):
+                    f.write(chunk)
+    return joblib.load(MODEL_PATH)
 
 bundle = load_bundle()
 model = bundle['model']
