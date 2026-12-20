@@ -2,5 +2,5 @@ numpy
 pandas
 joblib
 streamlit
-scikit-learn==1.1.3
+scikit-learn==1.8.0
 requests
