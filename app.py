@@ -37,12 +37,18 @@ MODEL_PATH = "et_model.joblib"
 @st.cache_resource
 def load_bundle():
     if not os.path.exists(MODEL_PATH):
-        with st.spinner("Загрузка модели (около 1.4 GB, может занять несколько минут)..."):
+        with st.spinner("Загрузка модели..."):
             r = requests.get(MODEL_URL, stream=True)
             r.raise_for_status()
             with open(MODEL_PATH, "wb") as f:
                 for chunk in r.iter_content(chunk_size=8192):
                     f.write(chunk)
+        # Проверка размера файла
+        size_mb = os.path.getsize(MODEL_PATH) / 1024 / 1024
+        if size_mb < 1000:  # Ваш файл модели около 1400 MB
+            st.error(f"Файл модели неполный: {size_mb:.2f} MB")
+            os.remove(MODEL_PATH)
+            st.stop()
     return joblib.load(MODEL_PATH)
 
 bundle = load_bundle()
